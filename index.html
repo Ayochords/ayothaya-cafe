@@ -1,53 +1,65 @@
 <!doctype html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#174b37">
-<title>AYOTHAYA CAFÉ</title>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174b37"><title>AYOTHAYA CAFÉ</title>
 <style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#203329;background:#f6f4ed}
-*{box-sizing:border-box}body{margin:0}header{background:#174b37;color:white;padding:30px 20px;text-align:center}
-h1{margin:0;font-size:1.8rem}header p{margin:8px 0 0;color:#e3eee7}
-main{max-width:760px;margin:24px auto;padding:0 16px}
-.notice,.selection{background:white;border:1px solid #e4e0d6;border-radius:16px;padding:18px;margin-bottom:22px}
-.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.role{font:inherit;text-align:left;color:inherit;cursor:pointer;background:white;border:2px solid #e4e0d6;border-radius:16px;padding:18px;min-height:112px;transition:border-color .15s,background .15s}
-.role:hover,.role:focus-visible{border-color:#438365;outline:none}
-.role[aria-pressed="true"]{border-color:#174b37;background:#eaf2ed;box-shadow:0 0 0 2px #174b3720}
-.role strong{display:block;margin-bottom:7px;font-size:1.05rem}.role span{color:#68766d;font-size:.9rem}
-.selection[hidden]{display:none}.selection strong{display:block;margin-bottom:6px}
-.selection p{margin:0;color:#68766d}
-footer{text-align:center;color:#68766d;padding:28px;font-size:.85rem}
-@media(max-width:480px){.roles{grid-template-columns:1fr}.role{min-height:88px}}
-</style>
-</head>
-<body>
-<header><h1>AYOTHAYA CAFÉ</h1><p>ระบบสั่งอาหารและจัดการออเดอร์</p></header>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#203329;background:#f6f4ed}*{box-sizing:border-box}body{margin:0}header{background:#174b37;color:#fff;padding:22px 16px;text-align:center}h1{margin:0;font-size:1.65rem}header p{margin:6px 0 0;color:#e3eee7}main{max-width:900px;margin:22px auto;padding:0 15px}.panel,.card{background:#fff;border:1px solid #e4e0d6;border-radius:15px;padding:16px;margin-bottom:14px}.muted{color:#68766d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.role,.btn{font:inherit;border:1px solid #d6ddd7;border-radius:12px;padding:12px 15px;background:#fff;color:#203329;cursor:pointer}.role{text-align:left;min-height:100px}.role strong,.role span{display:block}.role span{font-size:.9rem;color:#68766d;margin-top:5px}.role.active,.btn.primary{background:#174b37;color:#fff;border-color:#174b37}.btn.danger{color:#a22;background:#fff1ef;border-color:#efc7c1}.btn:disabled{opacity:.45;cursor:not-allowed}.topline{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.field{display:grid;gap:5px;margin:10px 0}input,select,textarea{font:inherit;padding:11px;border:1px solid #ccd5ce;border-radius:9px;width:100%;background:#fff}textarea{min-height:70px}.menuitem{display:flex;gap:12px;align-items:center}.photo{width:84px;height:84px;object-fit:cover;border-radius:10px;background:#edf0eb;flex:none}.price{font-weight:700;color:#174b37}.qty{display:flex;gap:8px;align-items:center}.qty button{width:34px;height:34px;border:1px solid #ccd5ce;border-radius:8px;background:white;font-size:18px}.order{border-left:5px solid #c8d7cb}.tag{display:inline-block;border-radius:20px;background:#edf3ee;padding:4px 9px;font-size:.82rem}.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.right{text-align:right}footer{text-align:center;color:#68766d;padding:24px;font-size:.85rem}@media(max-width:540px){.grid{grid-template-columns:1fr}.menuitem{align-items:flex-start}.photo{width:72px;height:72px}}
+</style></head>
+<body><header><h1>AYOTHAYA CAFÉ</h1><p>ระบบสั่งอาหารและจัดการออเดอร์ · โหมดทดลอง</p></header>
 <main>
-<section class="notice"><strong>ยินดีต้อนรับสู่ Ayothaya Café</strong><p>เลือกบทบาทเพื่อเริ่มต้นใช้งาน</p></section>
-<h2>เลือกบทบาท</h2>
-<div class="roles" aria-label="เลือกบทบาทผู้ใช้งาน">
-<button class="role" type="button" data-role="ลูกค้า" aria-pressed="false"><strong>🍽️ ลูกค้า</strong><span>ดูเมนูและสั่งอาหารผ่าน QR Code</span></button>
-<button class="role" type="button" data-role="พนักงาน" aria-pressed="false"><strong>📋 พนักงาน</strong><span>รับออเดอร์และจัดการโต๊ะ</span></button>
-<button class="role" type="button" data-role="ห้องครัว" aria-pressed="false"><strong>👩‍🍳 ห้องครัว</strong><span>ดูรายการอาหารและหมายเหตุ</span></button>
-<button class="role" type="button" data-role="Owner" aria-pressed="false"><strong>⚙️ Owner</strong><span>จัดการเมนู รูปภาพ และสมาชิก</span></button>
-</div>
-<section class="selection" id="selection" aria-live="polite" hidden>
-<strong id="selected-title"></strong>
-<p>เลือกบทบาทได้แล้ว ส่วนหน้าทำงานและระบบเข้าสู่ระบบของบทบาทนี้ยังอยู่ระหว่างพัฒนา</p>
-</section>
-</main>
-<footer>AYOTHAYA CAFÉ · เวอร์ชันทดลอง</footer>
+<section id="home">
+<div class="panel"><b>เลือกบทบาทเพื่อทดลองใช้งาน</b><p class="muted">ข้อมูลทดลองจะถูกเก็บในเบราว์เซอร์นี้</p>
+<div class="grid">
+<button class="role" data-role="customer"><strong>🍽️ ลูกค้า</strong><span>ดูเมนู เลือกอาหาร และส่งออเดอร์</span></button>
+<button class="role" data-role="staff"><strong>📋 พนักงาน</strong><span>ดูออเดอร์ รับรายการ และอัปเดตสถานะ</span></button>
+<button class="role" data-role="kitchen"><strong>👩‍🍳 ห้องครัว</strong><span>ดูรายการอาหารที่ต้องทำ</span></button>
+<button class="role" data-role="owner"><strong>⚙️ Owner</strong><span>เพิ่มเมนู รูปภาพ ชื่อ และราคา</span></button>
+</div></div></section>
+<section id="app" class="hidden">
+<div class="topline"><div><span class="tag" id="roleLabel"></span><h2 id="pageTitle"></h2></div><button class="btn" id="back">เปลี่ยนบทบาท</button></div>
+<div id="content"></div>
+</section></main><footer>AYOTHAYA CAFÉ · ทดลองบนอุปกรณ์นี้</footer>
 <script>
-document.querySelectorAll('.role').forEach(function(button){
-  button.addEventListener('click',function(){
-    document.querySelectorAll('.role').forEach(function(item){item.setAttribute('aria-pressed','false');});
-    button.setAttribute('aria-pressed','true');
-    document.getElementById('selected-title').textContent='คุณเลือกบทบาท: '+button.dataset.role;
-    document.getElementById('selection').hidden=false;
-  });
-});
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let menu=read('ayo_demo_menu',[
+{id:1,name:'ผัดไทยกุ้งสด',price:15,category:'อาหารจานหลัก',photo:''},
+{id:2,name:'ต้มยำกุ้ง',price:18,category:'ต้ม/แกง',photo:''},
+{id:3,name:'ชาไทย',price:5,category:'เครื่องดื่ม',photo:''}
+]),orders=read('ayo_demo_orders',[]),cart={};
+const money=n=>'€'+Number(n).toFixed(2), safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){write('ayo_demo_menu',menu);write('ayo_demo_orders',orders)}
+function switchRole(role){$('#home').classList.add('hidden');$('#app').classList.remove('hidden');$('#roleLabel').textContent=({customer:'ลูกค้า',staff:'พนักงาน',kitchen:'ห้องครัว',owner:'Owner'})[role];$('#pageTitle').textContent=({customer:'เมนูอาหาร',staff:'รายการออเดอร์',kitchen:'รายการอาหารเข้าครัว',owner:'จัดการเมนู'})[role];render(role)}
+function back(){ $('#app').classList.add('hidden');$('#home').classList.remove('hidden'); }
+$('#back').onclick=back;
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>switchRole(b.dataset.role));
+function render(role){
+const el=$('#content');
+if(role==='owner') renderOwner(el);
+if(role==='customer') renderCustomer(el);
+if(role==='staff') renderOrders(el,'staff');
+if(role==='kitchen') renderOrders(el,'kitchen');
+}
+function renderOwner(el){
+el.innerHTML='<div class="panel"><h3>เพิ่มเมนูใหม่</h3><form id="menuForm"><label class="field">ชื่อเมนู<input id="mName" required maxlength="70" placeholder="เช่น ผัดกะเพราไก่"></label><label class="field">หมวดหมู่<input id="mCat" value="อาหารจานหลัก" required></label><label class="field">ราคา (€)<input id="mPrice" type="number" min="0" step=".01" required placeholder="12.50"></label><label class="field">รูปภาพเมนู<input id="mPhoto" type="file" accept="image/*"></label><img id="preview" class="photo hidden" alt="ตัวอย่างรูป"><button class="btn primary" type="submit">บันทึกเมนู</button></form></div><h3>เมนูที่มีอยู่ ('+menu.length+')</h3><div id="menuList"></div>';
+$('#mPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1800000){alert('รูปใหญ่เกิน 1.8 MB กรุณาเลือกรูปที่เล็กลง');e.target.value='';return}const rd=new FileReader();rd.onload=()=>{$('#preview').src=rd.result;$('#preview').classList.remove('hidden')};rd.readAsDataURL(f)};
+$('#menuForm').onsubmit=e=>{e.preventDefault();const f=$('#mPhoto').files[0];const add=data=>{menu.push({id:Date.now(),name:$('#mName').value.trim(),category:$('#mCat').value.trim(),price:Number($('#mPrice').value),photo:data||''});save();renderOwner(el)};if(f){const rd=new FileReader();rd.onload=()=>add(rd.result);rd.readAsDataURL(f)}else add('')};
+const list=$('#menuList');list.innerHTML=menu.map(m=>'<div class="card menuitem">'+(m.photo?'<img class="photo" src="'+m.photo+'" alt="">':'<div class="photo" style="display:grid;place-items:center">🍽️</div>')+'<div style="flex:1"><b>'+safe(m.name)+'</b><div class="muted">'+safe(m.category)+'</div><div class="price">'+money(m.price)+'</div></div><button class="btn danger" data-del="'+m.id+'">ลบ</button></div>').join('')||'<p class="muted">ยังไม่มีเมนู</p>';
+list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('ลบเมนูนี้หรือไม่?')){menu=menu.filter(m=>m.id!=b.dataset.del);save();renderOwner(el)}});
+}
+function renderCustomer(el){
+el.innerHTML='<div class="panel"><label class="field">เลขโต๊ะ / ชื่อลูกค้า<input id="table" placeholder="เช่น โต๊ะ 5" value="โต๊ะ 1"></label><label class="field">หมายเหตุถึงร้าน<textarea id="note" placeholder="เช่น ไม่ใส่ถั่ว"></textarea></label></div><h3>เลือกอาหาร</h3><div id="customerMenu"></div><div class="panel"><div class="topline"><b>ตะกร้าของคุณ</b><b id="total">€0.00</b></div><div id="cartLines" class="muted">ยังไม่ได้เลือกอาหาร</div><button id="submitOrder" class="btn primary" disabled>ยืนยันสั่งอาหาร</button></div><div id="orderResult"></div>';
+const draw=()=>{const box=$('#customerMenu');box.innerHTML=menu.map(m=>'<div class="card menuitem">'+(m.photo?'<img class="photo" src="'+m.photo+'" alt="">':'<div class="photo" style="display:grid;place-items:center">🍽️</div>')+'<div style="flex:1"><b>'+safe(m.name)+'</b><div class="muted">'+safe(m.category)+'</div><div class="price">'+money(m.price)+'</div><div class="qty"><button data-minus="'+m.id+'">−</button><b>'+ (cart[m.id]||0) +'</b><button data-plus="'+m.id+'">+</button></div></div></div>').join('')||'<p>ร้านยังไม่ได้เพิ่มเมนู</p>';
+box.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{cart[b.dataset.plus]=(cart[b.dataset.plus]||0)+1;draw()});box.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{cart[b.dataset.minus]=Math.max(0,(cart[b.dataset.minus]||0)-1);draw()});
+const selected=menu.filter(m=>cart[m.id]>0),sum=selected.reduce((a,m)=>a+m.price*cart[m.id],0);$('#total').textContent=money(sum);$('#cartLines').innerHTML=selected.map(m=>safe(m.name)+' × '+cart[m.id]+' — '+money(m.price*cart[m.id])).join('<br>')||'ยังไม่ได้เลือกอาหาร';$('#submitOrder').disabled=!selected.length;
+};
+draw();$('#submitOrder').onclick=()=>{const items=menu.filter(m=>cart[m.id]>0).map(m=>({id:m.id,name:m.name,price:m.price,qty:cart[m.id]}));const order={id:Date.now(),table:$('#table').value.trim()||'ไม่ระบุโต๊ะ',note:$('#note').value.trim(),items,total:items.reduce((s,x)=>s+x.price*x.qty,0),status:'new',created:new Date().toLocaleString('th-TH')};orders.unshift(order);save();cart={};$('#orderResult').innerHTML='<div class="panel"><b>ส่งออเดอร์สำเร็จ! หมายเลข #'+order.id.toString().slice(-5)+'</b><p>ยอดรวม '+money(order.total)+' · '+safe(order.table)+'</p></div>';draw();};
+}
+function renderOrders(el,role){
+const relevant=orders.filter(o=>role==='kitchen'?o.status!=='served':true);
+el.innerHTML='<div class="topline"><p class="muted">ออเดอร์ทั้งหมด '+relevant.length+' รายการ</p><button class="btn" id="refresh">รีเฟรช</button></div><div id="orders"></div>';
+const box=$('#orders');box.innerHTML=relevant.map(o=>'<div class="card order"><div class="topline"><b>ออเดอร์ #'+o.id.toString().slice(-5)+' · '+safe(o.table)+'</b><span class="tag">'+({new:'รอรับออเดอร์',accepted:'รับแล้ว',cooking:'กำลังทำ',ready:'พร้อมเสิร์ฟ',served:'เสิร์ฟแล้ว'})[o.status]+'</span></div><p class="muted">'+safe(o.created)+'</p><ul>'+o.items.map(i=>'<li>'+safe(i.name)+' × '+i.qty+'</li>').join('')+'</ul>'+(o.note?'<p>หมายเหตุ: '+safe(o.note)+'</p>':'')+'<b>'+money(o.total)+'</b><div class="tabs" style="margin-top:12px">'+(role==='staff'?staffButtons(o):kitchenButtons(o))+'</div></div>').join('')||'<div class="panel">ยังไม่มีออเดอร์เข้ามา</div>';
+box.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{const o=orders.find(x=>x.id==b.dataset.id);if(o){o.status=b.dataset.status;save();renderOrders(el,role)}});
+$('#refresh').onclick=()=>{orders=read('ayo_demo_orders',[]);renderOrders(el,role)};
+}
+function staffButtons(o){if(o.status==='new')return '<button class="btn primary" data-id="'+o.id+'" data-status="accepted">รับออเดอร์</button>';if(o.status==='ready')return '<button class="btn primary" data-id="'+o.id+'" data-status="served">ยืนยันเสิร์ฟแล้ว</button>';return '<span class="muted">รอสถานะจากห้องครัว</span>'}
+function kitchenButtons(o){if(o.status==='new'||o.status==='accepted')return '<button class="btn primary" data-id="'+o.id+'" data-status="cooking">เริ่มทำอาหาร</button>';if(o.status==='cooking')return '<button class="btn primary" data-id="'+o.id+'" data-status="ready">ทำเสร็จ พร้อมเสิร์ฟ</button>';return '<span class="muted">รอพนักงานนำไปเสิร์ฟ</span>'}
+window.addEventListener('storage',()=>{menu=read('ayo_demo_menu',menu);orders=read('ayo_demo_orders',orders)});
+</script></body></html>
