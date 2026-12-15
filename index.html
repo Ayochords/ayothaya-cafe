@@ -10,25 +10,44 @@
 *{box-sizing:border-box}body{margin:0}header{background:#174b37;color:white;padding:30px 20px;text-align:center}
 h1{margin:0;font-size:1.8rem}header p{margin:8px 0 0;color:#e3eee7}
 main{max-width:760px;margin:24px auto;padding:0 16px}
-.notice{background:white;border:1px solid #e4e0d6;border-radius:16px;padding:18px;margin-bottom:22px}
+.notice,.selection{background:white;border:1px solid #e4e0d6;border-radius:16px;padding:18px;margin-bottom:22px}
 .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.role{background:white;border:1px solid #e4e0d6;border-radius:16px;padding:18px;min-height:112px}
+.role{font:inherit;text-align:left;color:inherit;cursor:pointer;background:white;border:2px solid #e4e0d6;border-radius:16px;padding:18px;min-height:112px;transition:border-color .15s,background .15s}
+.role:hover,.role:focus-visible{border-color:#438365;outline:none}
+.role[aria-pressed="true"]{border-color:#174b37;background:#eaf2ed;box-shadow:0 0 0 2px #174b3720}
 .role strong{display:block;margin-bottom:7px;font-size:1.05rem}.role span{color:#68766d;font-size:.9rem}
+.selection[hidden]{display:none}.selection strong{display:block;margin-bottom:6px}
+.selection p{margin:0;color:#68766d}
 footer{text-align:center;color:#68766d;padding:28px;font-size:.85rem}
+@media(max-width:480px){.roles{grid-template-columns:1fr}.role{min-height:88px}}
 </style>
 </head>
 <body>
 <header><h1>AYOTHAYA CAFÉ</h1><p>ระบบสั่งอาหารและจัดการออเดอร์</p></header>
 <main>
-<section class="notice"><strong>ยินดีต้อนรับสู่ Ayothaya Café</strong><p>นี่คือหน้าเริ่มต้นของเว็บแอปร้านอาหาร เราจะทยอยเพิ่มระบบสั่งอาหารและเชื่อมฐานข้อมูลในขั้นต่อไป</p></section>
+<section class="notice"><strong>ยินดีต้อนรับสู่ Ayothaya Café</strong><p>เลือกบทบาทเพื่อเริ่มต้นใช้งาน</p></section>
 <h2>เลือกบทบาท</h2>
-<div class="roles">
-<div class="role"><strong>🍽️ ลูกค้า</strong><span>ดูเมนูและสั่งอาหารผ่าน QR Code</span></div>
-<div class="role"><strong>📋 พนักงาน</strong><span>รับออเดอร์และจัดการโต๊ะ</span></div>
-<div class="role"><strong>👩‍🍳 ห้องครัว</strong><span>ดูรายการอาหารและหมายเหตุ</span></div>
-<div class="role"><strong>⚙️ Owner</strong><span>จัดการเมนู รูปภาพ และสมาชิก</span></div>
+<div class="roles" aria-label="เลือกบทบาทผู้ใช้งาน">
+<button class="role" type="button" data-role="ลูกค้า" aria-pressed="false"><strong>🍽️ ลูกค้า</strong><span>ดูเมนูและสั่งอาหารผ่าน QR Code</span></button>
+<button class="role" type="button" data-role="พนักงาน" aria-pressed="false"><strong>📋 พนักงาน</strong><span>รับออเดอร์และจัดการโต๊ะ</span></button>
+<button class="role" type="button" data-role="ห้องครัว" aria-pressed="false"><strong>👩‍🍳 ห้องครัว</strong><span>ดูรายการอาหารและหมายเหตุ</span></button>
+<button class="role" type="button" data-role="Owner" aria-pressed="false"><strong>⚙️ Owner</strong><span>จัดการเมนู รูปภาพ และสมาชิก</span></button>
 </div>
+<section class="selection" id="selection" aria-live="polite" hidden>
+<strong id="selected-title"></strong>
+<p>เลือกบทบาทได้แล้ว ส่วนหน้าทำงานและระบบเข้าสู่ระบบของบทบาทนี้ยังอยู่ระหว่างพัฒนา</p>
+</section>
 </main>
-<footer>AYOTHAYA CAFÉ · เวอร์ชันทดลองเริ่มต้น</footer>
+<footer>AYOTHAYA CAFÉ · เวอร์ชันทดลอง</footer>
+<script>
+document.querySelectorAll('.role').forEach(function(button){
+  button.addEventListener('click',function(){
+    document.querySelectorAll('.role').forEach(function(item){item.setAttribute('aria-pressed','false');});
+    button.setAttribute('aria-pressed','true');
+    document.getElementById('selected-title').textContent='คุณเลือกบทบาท: '+button.dataset.role;
+    document.getElementById('selection').hidden=false;
+  });
+});
+</script>
 </body>
 </html>
